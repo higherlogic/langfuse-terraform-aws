@@ -245,6 +245,18 @@ variable "redis_multi_az" {
   default     = false
 }
 
+variable "redis_snapshot_retention_limit" {
+  description = "Days to keep automatic Redis snapshots (0 disables backups). One day per cluster is free."
+  type        = number
+  default     = 0
+}
+
+variable "redis_snapshot_window" {
+  description = "Daily UTC window for automatic Redis snapshots (hh24:mi-hh24:mi). Null lets AWS choose."
+  type        = string
+  default     = null
+}
+
 variable "bedrock_invoke_enabled" {
   description = "When true, grant the Langfuse IRSA role bedrock:InvokeModel* on Anthropic foundation models and us.anthropic.* inference profiles in this account (for Langfuse playground/evals Bedrock connections)."
   type        = bool
